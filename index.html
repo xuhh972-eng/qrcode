@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>无水印二维码生成器</title>
-    <script src="https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -41,22 +40,23 @@
             cursor: pointer; width: 100%; font-weight: bold;
         }
         #qrcode { margin-top: 25px; display: flex; justify-content: center; }
-        #qrcode img { border: 6px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        #qrcode canvas, #qrcode img { border: 6px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 100%; }
         .tip { margin-top: 15px; font-size: 12px; color: #888; }
         
         .view-container { display: none; text-align: left; }
         .view-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; text-align: center; border-bottom: 1px solid #eee; padding-bottom: 10px; }
         .view-content { font-size: 15px; color: #444; line-height: 1.6; white-space: pre-wrap; word-break: break-all; background: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 4px solid #07c160; }
     </style>
+    <script>!function(q){function l(c,a){this.typeNumber=c;this.errorCorrectLevel=a;this.modules=null;this.moduleCount=0;this.dataCache=null;this.dataList=[]}function v(c,a){if(void 0==c.length)throw new Error(c.length+"/"+a);for(var d=0;d<c.length&&0==c[d];)d++;this.num=new Array(c.length-d+a);for(var b=0;b<c.length-d;b++)this.num[b]=c[b+d]}function p(c,a){this.toNum=c;this.fromNum=a}l.prototype={addData:function(c){this.dataList.push(new p(c,1))},isDark:function(c,a){if(0>c||this.moduleCount<=c||0>a||this.moduleCount<=a)throw new Error(c+","+a);return this.modules[c][a]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(c,a){this.moduleCount=4*this.typeNumber+17;this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var b=0;b<this.moduleCount;b++)this.modules[d][b]=null}this.setupPositionProbePattern(0,0);this.setupPositionProbePattern(this.moduleCount-7,0);this.setupPositionProbePattern(0,this.moduleCount-7);this.setupPositionAdjustPattern();this.setupTimingPattern();this.setupTypeInfo(c,a);7<=this.typeNumber&&this.setupTypeNumber(c);null==this.dataCache&&(this.dataCache=l.createData(this.typeNumber,this.errorCorrectLevel,this.dataList));this.mapData(this.dataCache,a)},setupPositionProbePattern:function(c,a){for(var d=-1;7>=d;d++)if(!(-1>c+d||this.moduleCount<=c+d))for(var b=-1;7>=b;b++)-1>a+b||this.moduleCount<=a+b||(this.modules[c+d][a+b]=0<=d&&6>=d&&(0==d||6==d)||0<=b&&6>=b&&(0==b||6==b)||2<=d&&4>=d&&2<=b&&4>=b?!0:!1)},getBestMaskPattern:function(){for(var c=0,a=0,d=0;8>d;d++){this.makeImpl(!0,d);var b=q.getLostPoint(this);if(0==d||c>b)c=b,a=d}return a},setupTimingPattern:function(){for(var c=8;c<this.moduleCount-8;c++)null==this.modules[c][6]&&(this.modules[c][6]=0==c%2);for(var a=8;a<this.moduleCount-8;a++)null==this.modules[6][a]&&(this.modules[6][a]=0==a%2)},setupPositionAdjustPattern:function(){for(var c=q.getPatternPosition(this.typeNumber),a=0;a<c.length;a++)for(var d=0;d<c.length;d++){var b=c[a],e=c[d];if(null==this.modules[b][e])for(var f=-2;2>=f;f++)for(var g=-2;2>=g;g++)this.modules[b+f][e+g]=-2==f||2==f||-2==g||2==g||0==f&&0==g?!0:!1}},setupTypeNumber:function(c){for(var a=q.getBCHTypeNumber(this.typeNumber),d=0;18>d;d++){var b=!c&&1==(a>>d&1);this.modules[Math.floor(d/3)][d%3+this.moduleCount-8-3]=b}for(d=0;18>d;d++)b=!c&&1==(a>>d&1),this.modules[d%3+this.moduleCount-8-3][Math.floor(d/3)]=b},setupTypeInfo:function(c,a){for(var d=this.errorCorrectLevel,d=q.getBCHTypeInfo(d<<3|a),b=0;15>b;b++){var e=!c&&1==(d>>b&1);10>b?this.modules[b][8]=e:6>b?this.modules[b+1][8]=e:this.modules[this.moduleCount-15+b][8]=e}for(b=0;15>b;b++)e=!c&&1==(d>>b&1),8>b?this.modules[8][this.moduleCount-b-1]=e:9>b?this.modules[8][15-b-1+1]=e:this.modules[8][15-b-1]=e;this.modules[this.moduleCount-8][8]=!c},mapData:function(c,a){for(var d=-1,b=this.moduleCount-1,e=7,f=0,g=q.createMaskFunction(a),h=this.moduleCount-1;0<h;h-=2)for(6==h&&h--;;){for(var k=0;2>k;k++)if(null==this.modules[b][h-k]){var l=!1;f<c.length&&(l=1==(c[f]>>e&1));g(b,h-k)&&(l=!l);this.modules[b][h-k]=l;e--;-1==e&&(f++,e=7)}b+=d;if(0>b||this.moduleCount<=b){b-=d;d=-d;break}}}},l.createData=function(c,a,d){for(var a=q.getRSBlocks(c,a),b=new v,e=0;e<d.length;e++){var f=d[e];b.put(f.toNum.charCodeAt(0),8);b.put(f.fromNum,f.toNum.length)}for(c=e=0;e<a.length;e++)c+=a[e].dataCount;if(b.getLengthInBits()>8*c)throw new Error("code length overflow. ("+b.getLengthInBits()+">"+8*c+")");for(b.getLengthInBits()+4<=8*c&&b.put(0,4);0!=b.getLengthInBits()%8;)b.putBit(!1);for(;!(b.getLengthInBits()>=8*c);)b.put(111,8),b.getLengthInBits()>=8*c||b.put(130,8);return l.createBytes(b,a)},l.createBytes=function(c,a){for(var d=0,b=0,e=0,f=new Array(a.length),g=new Array(a.length),h=0;h<a.length;h++){var k=a[h].dataCount,m=a[h].totalCount-k,b=Math.max(b,k),e=Math.max(e,m);f[h]=new Array(k);for(var n=0;n<f[h].length;n++)f[h][n]=c.buffer[n+d];d+=k;g[h]=q.getQRPolynomial(f[h],m);d+=m}for(n=h=0;h<a.length;h++)n+=a[h].totalCount;for(var r=new Array(n),p=0,n=0;b>n;n++)for(h=0;h<a.length;h++)n<f[h].length&&(r[p++]=f[h][n]);for(n=0;e>n;n++)for(h=0;h<a.length;h++)n<g[h].num.length&&(r[p++]=g[h].num[n]);return r};v.prototype={get:function(c){return 1==(this.buffer[Math.floor(c/8)]>>7-c%8&1)},put:function(c,a){for(var d=0;a>d;d++)this.putBit(1==(c>>a-d-1&1))},getLengthInBits:function(){return this.length},putBit:function(c){var a=Math.floor(this.length/8);this.buffer.length<=a&&this.buffer.push(0);c&&(this.buffer[a]|=128>>this.length%8);this.length++}};var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12]],u=function(){var c=function(a,b){this.num=new Array(a.length+b);for(var e=0;e<a.length;e++)this.num[e]=a[e];for(e=0;e<b;e++)this.num[a.length+e]=0};return c.prototype={getAt:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),e=0;e<this.getLength();e++)for(var f=0;f<a.getLength();f++)b[e+f]^=u.glog(u.gexp(this.getAt(e))+u.gexp(a.getAt(f)));return new c(b,0)},mod:function(a){if(0>this.getLength()-a.getLength())return this;for(var b=u.glog(this.getAt(0))-u.glog(a.getAt(0)),e=new Array(this.getLength()),f=0;f<this.getLength();f++)e[f]=this.getAt(f);for(f=0;f<a.getLength();f++)e[f]^=u.glog(u.gexp(a.getAt(f))+b);return(new c(e,0)).mod(a)}},c}();q={createMaskFunction:function(c){switch(c){case 0:return function(a,b){return 0==(a+b)%2};case 1:return function(a,b){return 0==a%2};case 2:return function(a,b){return 0==b%3};case 3:return function(a,b){return 0==(a+b)%3};case 4:return function(a,b){return 0==(Math.floor(a/2)+Math.floor(b/3))%2};case 5:return function(a,b){return 0==a*b%2+a*b%3};case 6:return function(a,b){return 0==(a*b%2+a*b%3)%2};case 7:return function(a,b){return 0==(a*b%3+(a+b)%2)%2}default:throw new Error("bad maskPattern:"+c);}},getLostPoint:function(c){for(var a=c.getModuleCount(),d=0,b=0;a>b;b++)for(var e=0;a>e;e++){for(var f=0,g=c.isDark(b,e),h=-1;1>=h;h++)if(!(0>b+h||a<=b+h))for(var k=-1;1>=k;k++)0>e+k||a<=e+k||(0!=h||0!=k)&&g==c.isDark(b+h+k)&&f++;5<f&&(d+=3+f-5)}for(b=0;a-1>b;b++)for(e=0;a-1>e;e++)g=c.isDark(b,e),g==c.isDark(b+1,e)&&g==c.isDark(b,e+1)&&g==c.isDark(b+1,e+1)&&(d+=3);for(b=0;a>b;b++)for(e=0;a-6>e;e++)c.isDark(b,e)&&!c.isDark(b,e+1)&&c.isDark(b,e+2)&&c.isDark(b,e+3)&&c.isDark(b,e+4)&&!c.isDark(b,e+5)&&c.isDark(b,e+6)&&(d+=40);for(e=0;a>e;e++)for(b=0;a-6>b;b++)c.isDark(b,e)&&!c.isDark(b+1,e)&&c.isDark(b+2,e)&&c.isDark(b+3,e)&&c.isDark(b+4,e)&&!c.isDark(b+5,e)&&c.isDark(b+6,e)&&(d+=40);for(e=f=0;a>e;e++)for(b=0;a>b;b++)c.isDark(b,e)&&f++;return d+=10*Math.abs(Math.floor(100*(f/a/a)-50)/5)},getPatternPosition:function(c){return 1==c?[]:2==c?[6,18]:3==c?[6,22]:4==c?[6,26]:[6,30]},getQRPolynomial:function(c,a){for(var d=new u(c,a),b=new u([1],0),e=0;a>e;e++)b=b.multiply(new u([1,u.gexp(e)],0));return d.mod(b)},getRSBlocks:function(c,a){var d;switch(a){case 1:d=t[4*(c-1)+0];break;case 0:d=t[4*(c-1)+1];break;case 3:d=t[4*(c-1)+2];break;case 2:d=t[4*(c-1)+3]}for(var b=[],e=0;e<d.length;e+=3)for(var f=d[e],g=d[e+1],h=d[e+2],k=0;f>k;k++)b.push({dataCount:h,totalCount:g});return b},gexp:function(c){for(;0>c;)c+=255;for(;256>c;)c-=255;return w[c]},glog:function(c){if(1>c)throw new Error("glog("+c+")");return x[c]}};for(var w=new Array(256),x=new Array(256),h=0;8>h;h++)w[h]=1<<h;for(h=8;256>h;h++)w[h]=w[h-4]^w[h-5]^w[h-6]^w[h-8];for(h=0;255>h;h++)x[w[h]]=h;window.QRCodeSimple=l}(window);</script>
 </head>
 <body>
 
 <div class="card" id="edit-box">
     <h2>无水印二维码生成器</h2>
-    <textarea id="text-input" placeholder="在此输入你想对大家说的话、通知或网址..."></textarea>
+    <textarea id="text-input" placeholder="在此输入文字、通知或网址..."></textarea>
     <button onclick="makeCode()">生成微信可扫二维码</button>
     <div id="qrcode"></div>
-    <p class="tip" id="save-tip" style="display:none;">长按上方二维码保存。微信扫码将直接看到您输入的文字！</p>
+    <p class="tip" id="save-tip" style="display:none;">长按上方二维码保存。微信扫码将直接看到文字！</p>
 </div>
 
 <div class="card" id="view-box" style="display:none;">
@@ -78,10 +78,6 @@
         document.title = "收到一条新信息";
     }
 
-    var qrcode = new QRCode(document.getElementById("qrcode"), {
-        width: 200, height: 200, correctLevel: QRCode.CorrectLevel.L
-    });
-
     function makeCode() {		
         var elText = document.getElementById("text-input").value.trim();
         if (!elText) {
@@ -91,9 +87,46 @@
         var currentUrl = window.location.href.split('?')[0];
         var targetUrl = currentUrl + "?text=" + encodeURIComponent(elText);
         
-        qrcode.clear(); 
-        qrcode.makeCode(targetUrl);
-        document.getElementById('save-tip').style.display = 'block';
+        var qrContainer = document.getElementById("qrcode");
+        qrContainer.innerHTML = "";
+        
+        var typeNum = 4;
+        if(targetUrl.length > 120) typeNum = 10;
+        
+        try {
+            var qr = new QRCodeSimple(typeNum, 1);
+            qr.addData(targetUrl);
+            qr.make();
+            
+            var canvas = document.createElement('canvas');
+            var ctx = canvas.getContext('2d');
+            var size = 250;
+            canvas.width = size;
+            canvas.height = size;
+            
+            var count = qr.getModuleCount();
+            var tileW = size / count;
+            var tileH = size / count;
+            
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = "#000000";
+            
+            for (var r = 0; r < count; r++) {
+                for (var c = 0; c < count; c++) {
+                    if (qr.isDark(r, c)) {
+                        ctx.fillRect(Math.round(c * tileW), Math.round(r * tileH), Math.ceil(tileW), Math.ceil(tileH));
+                    }
+                }
+            }
+            
+            var img = document.createElement('img');
+            img.src = canvas.toDataURL("image/png");
+            qrContainer.appendChild(img);
+            document.getElementById('save-tip').style.display = 'block';
+        } catch(e) {
+            alert("生成失败，内容过长，请精简文字后再试！");
+        }
     }
 </script>
 
