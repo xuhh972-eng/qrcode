@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无水印二维码生成器</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        h2 { margin-top: 0; color: #333; font-size: 20px; }
+        textarea {
+            width: 100%; height: 120px; padding: 12px;
+            border: 1px solid #e0e0e0; border-radius: 8px;
+            box-sizing: border-box; resize: none; font-size: 14px;
+            margin-bottom: 15px; outline: none;
+        }
+        textarea:focus { border-color: #07c160; }
+        button {
+            background-color: #07c160; color: white; border: none;
+            padding: 12px; font-size: 16px; border-radius: 8px;
+            cursor: pointer; width: 100%; font-weight: bold;
+        }
+        #qrcode { margin-top: 25px; display: flex; justify-content: center; }
+        #qrcode img { border: 6px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .tip { margin-top: 15px; font-size: 12px; color: #888; }
+        
+        .view-container { display: none; text-align: left; }
+        .view-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; text-align: center; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .view-content { font-size: 15px; color: #444; line-height: 1.6; white-space: pre-wrap; word-break: break-all; background: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 4px solid #07c160; }
+    </style>
+</head>
+<body>
+
+<div class="card" id="edit-box">
+    <h2>无水印二维码生成器</h2>
+    <textarea id="text-input" placeholder="在此输入你想对大家说的话、通知或网址..."></textarea>
+    <button onclick="makeCode()">生成微信可扫二维码</button>
+    <div id="qrcode"></div>
+    <p class="tip" id="save-tip" style="display:none;">长按上方二维码保存。微信扫码将直接看到您输入的文字！</p>
+</div>
+
+<div class="card" id="view-box" style="display:none;">
+    <div class="view-container" id="view-area">
+        <div class="view-title">📄 收到一条新内容</div>
+        <div class="view-content" id="display-text"></div>
+    </div>
+</div>
+
+<script>
+    var urlParams = new URLSearchParams(window.location.search);
+    var content = urlParams.get('text');
+
+    if (content) {
+        document.getElementById('edit-box').style.display = 'none';
+        document.getElementById('view-box').style.display = 'block';
+        document.getElementById('view-area').style.display = 'block';
+        document.getElementById('display-text').innerText = decodeURIComponent(content);
+        document.title = "收到一条新信息";
+    }
+
+    var qrcode = new QRCode(document.getElementById("qrcode"), {
+        width: 200, height: 200, correctLevel: QRCode.CorrectLevel.L
+    });
+
+    function makeCode() {		
+        var elText = document.getElementById("text-input").value.trim();
+        if (!elText) {
+            alert("请输入内容后再生成！");
+            return;
+        }
+        var currentUrl = window.location.href.split('?')[0];
+        var targetUrl = currentUrl + "?text=" + encodeURIComponent(elText);
+        
+        qrcode.clear(); 
+        qrcode.makeCode(targetUrl);
+        document.getElementById('save-tip').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
